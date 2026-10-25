@@ -1,69 +1,120 @@
-import Image from "next/image";
+import type { ReactNode } from "react";
+import Link from "next/link";
+import { ArrowRight, Compass, Scale, Sparkles } from "lucide-react";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      <section className="relative min-h-[100svh] overflow-hidden hero-sky text-white">
+        <div className="grain absolute inset-0" aria-hidden />
+        <div
+          className="pointer-events-none absolute -right-20 top-24 h-72 w-72 rounded-full bg-white/10 blur-3xl animate-drift"
+          aria-hidden
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+        <div
+          className="pointer-events-none absolute bottom-16 left-10 h-56 w-56 rounded-full bg-teal/30 blur-3xl animate-drift"
+          style={{ animationDelay: "1.5s" }}
+          aria-hidden
+        />
+
+        <div className="relative mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-end px-5 pb-16 pt-28 md:justify-center md:px-8 md:pb-24 md:pt-24">
+          <p className="animate-rise font-display text-5xl font-bold leading-none tracking-tight sm:text-6xl md:text-7xl lg:text-8xl">
+            AeroChoice
           </p>
+          <h1 className="animate-rise-delay mt-5 max-w-2xl text-2xl font-medium leading-snug text-white/95 sm:text-3xl md:text-4xl">
+            Decide where to go — and what to do when the budget says no.
+          </h1>
+          <p className="animate-rise-delay-2 mt-4 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
+            An AI travel decision assistant that estimates trip costs, checks seasonal fit,
+            and automatically suggests cheaper destinations with a similar experience.
+          </p>
+          <div className="animate-rise-delay-2 mt-8 flex flex-wrap items-center gap-3">
+            <Link href="/plan" className="btn-primary">
+              Start planning <ArrowRight className="h-4 w-4" />
+            </Link>
+            <a href="#how" className="btn-secondary">
+              See how it works
+            </a>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+      </section>
+
+      <section id="how" className="bg-mist px-5 py-20 md:px-8 md:py-28">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-teal-deep">
+            Decision engine
+          </p>
+          <h2 className="font-display mt-3 max-w-2xl text-3xl font-bold text-ink md:text-4xl">
+            From natural language to a clear travel call.
+          </h2>
+          <p className="mt-4 max-w-2xl text-muted">
+            Built as a working decision system — not just a pretty form. Costs, seasons, and
+            destination similarity are scored together so you can defend the recommendation in
+            an interview.
+          </p>
+
+          <div className="mt-12 grid gap-10 md:grid-cols-3">
+            <Feature
+              icon={<Sparkles className="h-5 w-5" />}
+              title="Understand the ask"
+              body="Parse destination, budget, season, purpose, and preferences from a guided form or a natural-language prompt."
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <Feature
+              icon={<Scale className="h-5 w-5" />}
+              title="Score the trip"
+              body="Estimate flights, hotels, food, transport, and activities. Flag budget fit and seasonal suitability."
+            />
+            <Feature
+              icon={<Compass className="h-5 w-5" />}
+              title="Suggest smarter swaps"
+              body="If the plan overshoots budget, rank similar destinations and explain savings in plain language."
+            />
+          </div>
         </div>
-      </main>
+      </section>
+
+      <section className="border-t border-line bg-white px-5 py-20 md:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 md:flex-row md:items-end">
+          <div>
+            <h2 className="font-display text-3xl font-bold text-ink md:text-4xl">
+              Ready to pressure-test a trip idea?
+            </h2>
+            <p className="mt-3 max-w-lg text-muted">
+              Try something like “Beach trip to Bali in December for 7 days under $1800.”
+            </p>
+          </div>
+          <Link href="/plan" className="btn-primary !rounded-full">
+            Open the planner <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </section>
+
+      <footer className="bg-navy px-5 py-8 text-sm text-white/55 md:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <span className="font-display font-semibold text-white/80">AeroChoice</span>
+          <span>AI travel decision assistant · resume project demo</span>
+        </div>
+      </footer>
+    </>
+  );
+}
+
+function Feature({
+  icon,
+  title,
+  body,
+}: {
+  icon: ReactNode;
+  title: string;
+  body: string;
+}) {
+  return (
+    <div>
+      <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-teal/15 text-teal-deep">
+        {icon}
+      </div>
+      <h3 className="font-display text-xl font-bold text-ink">{title}</h3>
+      <p className="mt-2 text-sm leading-relaxed text-muted">{body}</p>
     </div>
   );
 }
