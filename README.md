@@ -2,6 +2,8 @@
 
 Travel decision web app that parses free-text trip preferences and compares destinations by cost and fit.
 
+Live demo: https://aero-choice.vercel.app
+
 ## Problem it solves
 
 Planning a short trip usually means jumping between flight sites, budget spreadsheets, and destination lists to compare options with the same constraints. AeroChoice takes a natural-language trip intent and scores a structured dataset of destinations side by side.
@@ -47,11 +49,11 @@ Capture the `/plan` results panel with cost bars and save it as `docs/aerochoice
 - Working UI and API routes against the local `src/lib/data/destinations.ts` dataset.
 - No automated tests yet.
 - Destination pricing is static rather than pulled from live flight or hotel APIs.
-- Live demo URL: TODO.
 
 ## What I would build next
 
 - Add unit tests for `src/lib/ai/parseIntent.ts` covering budget, duration, and ambiguous date inputs.
 - Replace static cost estimates with a cached external API layer and fallback data.
 - Add URL query syncing on `/plan` so trip comparisons are shareable.
+
 
