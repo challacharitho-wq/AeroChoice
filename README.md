@@ -1,4 +1,4 @@
-# AeroChoice
+﻿# AeroChoice
 
 Travel decision web app that parses free-text trip preferences and compares destinations by cost and fit.
 
@@ -36,7 +36,7 @@ npm start
 
 Open `http://localhost:3000`.
 
-Environment variables: none strictly required for local static destination data. (TODO: confirm if any external AI key is optional.)
+Environment variables: none required. Intent parsing runs locally against static destination data.
 
 ## Screenshot
 
@@ -54,3 +54,4 @@ Capture the `/plan` results panel with cost bars and save it as `docs/aerochoice
 - Add unit tests for `src/lib/ai/parseIntent.ts` covering budget, duration, and ambiguous date inputs.
 - Replace static cost estimates with a cached external API layer and fallback data.
 - Add URL query syncing on `/plan` so trip comparisons are shareable.
+
